@@ -76,6 +76,12 @@
         "title": "README Reader: Export Clean Offline HTML",
         "category": "README Reader",
         "icon": "$(cloud-download)"
+      },
+      {
+        "command": "readme-reader.jumpToSection",
+        "title": "README Reader: Quick Jump to Section",
+        "category": "README Reader",
+        "icon": "$(list-unordered)"
       }
     ],
     "menus": {

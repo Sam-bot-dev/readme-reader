@@ -254,6 +254,10 @@ export class ReadmeReaderPanel {
     }
   }
 
+  public scrollToAnchor(anchor: string) {
+    this._panel.webview.postMessage({ command: 'scrollToAnchor', anchor });
+  }
+
   public dispose() {
     ReadmeReaderPanel.currentPanel = undefined;
 

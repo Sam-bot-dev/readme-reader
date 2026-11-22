@@ -1421,6 +1421,17 @@ export function getWebviewContent(
       }
     });
 
+    // Handle messages from VS Code Host
+    window.addEventListener('message', (event) => {
+      const msg = event.data;
+      if (msg && msg.command === 'scrollToAnchor') {
+        const target = document.getElementById(msg.anchor);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    });
+
     ${autoStartSpeech ? 'setTimeout(() => { startSpeech(0); }, 500);' : ''}
   </script>
 </body>

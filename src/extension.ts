@@ -83,6 +83,42 @@ export function activate(context: vscode.ExtensionContext) {
     }
   );
 
+  // Command: Jump to Section
+  const jumpToSectionCommand = vscode.commands.registerCommand(
+    'readme-reader.jumpToSection',
+    async () => {
+      const activeDoc = vscode.window.activeTextEditor?.document;
+      const targetUri = await resolveTargetUri(activeDoc?.uri);
+      if (!targetUri) return;
+
+      const doc = await vscode.workspace.openTextDocument(targetUri);
+      const parsed = require('./markdownParser').parseMarkdown(doc.getText());
+
+      if (parsed.toc.length === 0) {
+        vscode.window.showInformationMessage('No headings found in this document.');
+        return;
+      }
+
+      const items = parsed.toc.map((item: any) => ({
+        label: `${'  '.repeat(item.level - 1)}H${item.level} · ${item.title}`,
+        anchor: item.anchor,
+      }));
+
+      const selected = await vscode.window.showQuickPick(items, {
+        placeHolder: 'Select a heading to jump to in README Reader',
+      });
+
+      if (selected) {
+        ReadmeReaderPanel.createOrShow(context.extensionUri, targetUri, false);
+        setTimeout(() => {
+          if (ReadmeReaderPanel.currentPanel) {
+            ReadmeReaderPanel.currentPanel.scrollToAnchor((selected as any).anchor);
+          }
+        }, 300);
+      }
+    }
+  );
+
   // Status Bar Item
   setupStatusBarItem(context);
 
@@ -91,7 +127,8 @@ export function activate(context: vscode.ExtensionContext) {
     readAloudCommand,
     switchDocCommand,
     refreshCommand,
-    exportHtmlCommand
+    exportHtmlCommand,
+    jumpToSectionCommand
   );
 }
 
