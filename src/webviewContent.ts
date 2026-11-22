@@ -755,6 +755,9 @@ export function getWebviewContent(
       <button id="btn-audio-stop" class="btn-audio" title="Stop Audio" style="display:none;">
         <span>⏹</span>
       </button>
+      <select id="audio-voice" class="audio-rate-select" title="Voice Selection" style="max-width: 120px;">
+        <option value="">Default Voice</option>
+      </select>
       <select id="audio-rate" class="audio-rate-select" title="Playback Speed">
         <option value="0.8">0.8x</option>
         <option value="1.0" ${initialSpeechRate === 1.0 ? 'selected' : ''}>1.0x</option>
@@ -842,6 +845,28 @@ export function getWebviewContent(
     const audioIcon = document.getElementById('audio-icon');
     const audioLabel = document.getElementById('audio-label');
     const audioRateSelect = document.getElementById('audio-rate');
+    const audioVoiceSelect = document.getElementById('audio-voice');
+
+    let availableVoices = [];
+
+    function populateVoices() {
+      if (!('speechSynthesis' in window)) return;
+      availableVoices = window.speechSynthesis.getVoices();
+      if (availableVoices.length > 0 && audioVoiceSelect) {
+        audioVoiceSelect.innerHTML = '<option value="">Default Voice</option>';
+        availableVoices.forEach((voice, i) => {
+          const opt = document.createElement('option');
+          opt.value = i.toString();
+          opt.textContent = voice.name + ' (' + voice.lang + ')';
+          audioVoiceSelect.appendChild(opt);
+        });
+      }
+    }
+
+    if ('speechSynthesis' in window) {
+      populateVoices();
+      window.speechSynthesis.onvoiceschanged = populateVoices;
+    }
 
     let currentFontSize = ${initialFontSize};
     let currentSpeechRate = ${initialSpeechRate};
@@ -1139,6 +1164,13 @@ export function getWebviewContent(
       const text = activeEl.textContent.trim();
       const utterance = new SpeechSynthesisUtterance(text);
       utterance.rate = currentSpeechRate;
+
+      if (audioVoiceSelect && audioVoiceSelect.value !== '') {
+        const voiceIdx = parseInt(audioVoiceSelect.value, 10);
+        if (availableVoices[voiceIdx]) {
+          utterance.voice = availableVoices[voiceIdx];
+        }
+      }
 
       utterance.onend = () => {
         if (isSpeaking) {
