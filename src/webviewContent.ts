@@ -681,6 +681,23 @@ export function getWebviewContent(
       line-height: 1.5;
     }
 
+    /* CODE TOKEN STYLES */
+    .theme-github-dark .reader-code { color: #e6edf3; }
+    .theme-github-light .reader-code { color: #1f2328; }
+    .theme-sepia .reader-code { color: #433422; }
+    .theme-amoled .reader-code { color: #ffffff; }
+
+    /* MERMAID DIAGRAM WRAPPER */
+    .mermaid-container {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 16px;
+      margin: 1.5em 0;
+      text-align: center;
+      overflow-x: auto;
+    }
+
     #reader-body code:not(pre code) {
       background: var(--card-bg);
       border: 1px solid var(--border-color);
