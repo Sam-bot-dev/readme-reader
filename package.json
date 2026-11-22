@@ -1,0 +1,151 @@
+{
+  "name": "readme-reader",
+  "displayName": "README Reader — Interactive Docs & Audio Reader",
+  "description": "Distraction-free, interactive README and Markdown reader for VS Code with typography themes, text-to-speech narration, one-click terminal code runner, and auto-extracted outline.",
+  "version": "0.1.0",
+  "publisher": "Sam-bot-dev",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Sam-bot-dev/readme-reader.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Sam-bot-dev/readme-reader/issues"
+  },
+  "homepage": "https://github.com/Sam-bot-dev/readme-reader#readme",
+  "icon": "assets/icon.png",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Documentation",
+    "Education",
+    "Other"
+  ],
+  "keywords": [
+    "readme",
+    "markdown",
+    "reader",
+    "docs",
+    "documentation",
+    "text to speech",
+    "tts",
+    "preview"
+  ],
+  "main": "./dist/extension.js",
+  "scripts": {
+    "vscode:prepublish": "npm run bundle:prod",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "bundle": "node esbuild.js",
+    "bundle:prod": "node esbuild.js --production",
+    "package": "vsce package --no-dependencies"
+  },
+  "activationEvents": [
+    "onLanguage:markdown"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "readme-reader.open",
+        "title": "README Reader: Open in Interactive Reader",
+        "category": "README Reader",
+        "icon": "$(book)"
+      },
+      {
+        "command": "readme-reader.readAloud",
+        "title": "README Reader: Read Aloud (Text-to-Speech)",
+        "category": "README Reader",
+        "icon": "$(unmute)"
+      },
+      {
+        "command": "readme-reader.switchDoc",
+        "title": "README Reader: Switch Workspace Markdown Document",
+        "category": "README Reader",
+        "icon": "$(files)"
+      },
+      {
+        "command": "readme-reader.refresh",
+        "title": "README Reader: Refresh View",
+        "category": "README Reader",
+        "icon": "$(refresh)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "readme-reader.open",
+          "when": "resourceLangId == markdown",
+          "group": "navigation"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "readme-reader.open",
+          "when": "resourceExtname == .md || resourceExtname == .markdown",
+          "group": "7_modification"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "readme-reader.open",
+        "key": "ctrl+alt+r",
+        "mac": "cmd+alt+r",
+        "when": "editorLangId == markdown || !editorTextFocus"
+      }
+    ],
+    "configuration": {
+      "title": "README Reader",
+      "properties": {
+        "readmeReader.theme": {
+          "type": "string",
+          "default": "auto",
+          "enum": [
+            "auto",
+            "github-dark",
+            "github-light",
+            "sepia",
+            "amoled"
+          ],
+          "description": "Default reading color theme."
+        },
+        "readmeReader.fontSize": {
+          "type": "number",
+          "default": 16,
+          "minimum": 12,
+          "maximum": 28,
+          "description": "Base font size for reading text in points/pixels."
+        },
+        "readmeReader.speechRate": {
+          "type": "number",
+          "default": 1.0,
+          "minimum": 0.5,
+          "maximum": 2.5,
+          "description": "Default speech playback rate for audio narration."
+        },
+        "readmeReader.showStatusBarItem": {
+          "type": "boolean",
+          "default": true,
+          "description": "Display '📖 README' shortcut button in the status bar."
+        },
+        "readmeReader.highlightSpeakingText": {
+          "type": "boolean",
+          "default": true,
+          "description": "Visually highlight the sentence/paragraph currently being spoken."
+        }
+      }
+    }
+  },
+  "dependencies": {
+    "markdown-it": "^14.1.0"
+  },
+  "devDependencies": {
+    "@types/markdown-it": "^14.1.2",
+    "@types/node": "^20.17.6",
+    "@types/vscode": "^1.80.0",
+    "@vscode/vsce": "^2.24.0",
+    "esbuild": "^0.21.5",
+    "typescript": "^5.4.5"
+  }
+}
