@@ -694,6 +694,35 @@ export function getWebviewContent(
         padding: 0 8px;
       }
     }
+
+    /* PRINT TO PDF STYLING */
+    @media print {
+      #progress-container,
+      .reader-navbar,
+      .reader-sidebar,
+      .code-actions,
+      .btn-copy-code,
+      .btn-run-code {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 12pt !important;
+      }
+      .reader-layout {
+        display: block !important;
+        padding: 0 !important;
+      }
+      .reader-main {
+        max-width: 100% !important;
+        padding: 0 !important;
+      }
+      pre {
+        page-break-inside: avoid;
+        border: 1px solid #ccc !important;
+      }
+    }
   </style>
 </head>
 <body class="theme-${initialTheme}" style="font-size: ${initialFontSize}px;">
@@ -746,6 +775,8 @@ export function getWebviewContent(
       <!-- FONT CONTROLS -->
       <button id="btn-font-dec" class="btn-icon" title="Decrease Font Size">A-</button>
       <button id="btn-font-inc" class="btn-icon" title="Increase Font Size">A+</button>
+      <button id="btn-export-html" class="btn-icon" title="Export to Offline HTML">💾</button>
+      <button id="btn-print" class="btn-icon" title="Print to PDF / Printer">🖨️</button>
 
       <!-- THEME SELECTOR -->
       <select id="theme-selector" class="theme-select" title="Change Theme">
@@ -906,6 +937,21 @@ export function getWebviewContent(
     btnToggleSidebar.addEventListener('click', () => {
       sidebar.style.display = sidebar.style.display === 'none' ? 'block' : 'none';
     });
+
+    // Export HTML & Print
+    const btnExportHtml = document.getElementById('btn-export-html');
+    if (btnExportHtml) {
+      btnExportHtml.addEventListener('click', () => {
+        vscode.postMessage({ command: 'exportHtml' });
+      });
+    }
+
+    const btnPrint = document.getElementById('btn-print');
+    if (btnPrint) {
+      btnPrint.addEventListener('click', () => {
+        window.print();
+      });
+    }
 
     // 5. THEMES & FONT SIZE
     themeSelector.addEventListener('change', (e) => {

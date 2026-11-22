@@ -199,6 +199,58 @@ export class ReadmeReaderPanel {
         }
         break;
       }
+
+      case 'exportHtml': {
+        await this.exportHtml();
+        break;
+      }
+    }
+  }
+
+  public async exportHtml() {
+    try {
+      const document = await vscode.workspace.openTextDocument(this._currentDocUri);
+      const parsed = parseMarkdown(document.getText());
+      const baseName = path.basename(this._currentDocUri.fsPath, path.extname(this._currentDocUri.fsPath));
+
+      const defaultUri = vscode.Uri.file(
+        path.join(path.dirname(this._currentDocUri.fsPath), `${baseName}-reader-export.html`)
+      );
+
+      const targetUri = await vscode.window.showSaveDialog({
+        defaultUri,
+        filters: { 'HTML Document': ['html'] },
+        title: 'Export Document to Offline HTML',
+      });
+
+      if (targetUri) {
+        const fullHtml = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>${path.basename(this._currentDocUri.fsPath)} — Export</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; max-width: 860px; margin: 40px auto; padding: 0 20px; color: #24292f; }
+    h1, h2, h3 { border-bottom: 1px solid #d0d7de; padding-bottom: 0.3em; margin-top: 1.5em; }
+    pre { background: #f6f8fa; border: 1px solid #d0d7de; border-radius: 6px; padding: 16px; overflow-x: auto; font-family: monospace; }
+    code { background: #f6f8fa; padding: 2px 4px; border-radius: 4px; font-size: 85%; }
+    blockquote { border-left: 4px solid #0969da; padding: 8px 16px; color: #57609a; background: #f6f8fa; margin: 1em 0; }
+    table { width: 100%; border-collapse: collapse; margin: 1em 0; }
+    th, td { border: 1px solid #d0d7de; padding: 6px 13px; }
+    th { background: #f6f8fa; }
+    img { max-width: 100%; height: auto; }
+    @media print { body { max-width: 100%; margin: 0; padding: 0; } }
+  </style>
+</head>
+<body>
+  ${parsed.html}
+</body>
+</html>`;
+        await vscode.workspace.fs.writeFile(targetUri, Buffer.from(fullHtml, 'utf8'));
+        vscode.window.showInformationMessage(`Exported: ${path.basename(targetUri.fsPath)}`);
+      }
+    } catch (err: any) {
+      vscode.window.showErrorMessage(`Export failed: ${err.message}`);
     }
   }
 

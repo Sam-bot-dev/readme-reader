@@ -71,6 +71,18 @@ export function activate(context: vscode.ExtensionContext) {
     }
   );
 
+  // Command: Export Clean Offline HTML
+  const exportHtmlCommand = vscode.commands.registerCommand(
+    'readme-reader.exportHtml',
+    async () => {
+      if (ReadmeReaderPanel.currentPanel) {
+        await ReadmeReaderPanel.currentPanel.exportHtml();
+      } else {
+        vscode.commands.executeCommand('readme-reader.open');
+      }
+    }
+  );
+
   // Status Bar Item
   setupStatusBarItem(context);
 
@@ -78,7 +90,8 @@ export function activate(context: vscode.ExtensionContext) {
     openCommand,
     readAloudCommand,
     switchDocCommand,
-    refreshCommand
+    refreshCommand,
+    exportHtmlCommand
   );
 }
 

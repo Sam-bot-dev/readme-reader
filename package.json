@@ -70,6 +70,12 @@
         "title": "README Reader: Refresh View",
         "category": "README Reader",
         "icon": "$(refresh)"
+      },
+      {
+        "command": "readme-reader.exportHtml",
+        "title": "README Reader: Export Clean Offline HTML",
+        "category": "README Reader",
+        "icon": "$(cloud-download)"
       }
     ],
     "menus": {
