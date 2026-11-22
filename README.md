@@ -1,7 +1,11 @@
 # ✨ Roxy — README Reader
 
 <p align="center">
-  <img src="assets/icon.png" alt="Roxy Mascot" width="128" style="border-radius: 20px;" />
+  <img src="assets/banner.png" alt="Roxy — README Reader Banner" width="100%" style="border-radius: 12px; margin-bottom: 16px;" />
+</p>
+
+<p align="center">
+  <img src="assets/icon.png" alt="Roxy Mascot" width="100" style="border-radius: 20px;" />
 </p>
 
 <p align="center">
