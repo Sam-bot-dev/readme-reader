@@ -1,8 +1,16 @@
-# 📖 README Reader for Visual Studio Code
+# ✨ Roxy — README Reader
+
+<p align="center">
+  <img src="assets/icon.png" alt="Roxy Mascot" width="128" style="border-radius: 20px;" />
+</p>
+
+<p align="center">
+  <em>Your cute, interactive documentation companion for Visual Studio Code.</em>
+</p>
 
 > **100% Native & Offline**: Runs entirely inside your VS Code window as a native editor panel. No external websites, no browser windows, and no web servers required.
 
-**README Reader** transforms markdown files into an interactive, distraction-free reading experience right inside Visual Studio Code. It provides custom typography themes, an interactive outline, an audio narration player, and a one-click terminal code runner.
+**Roxy** transforms markdown documentation into an interactive, distraction-free reading experience right inside Visual Studio Code. With Roxy by your side, you get custom typography themes, an interactive outline, an audio narration player, and a one-click terminal code runner.
 
 ---
 
@@ -38,12 +46,12 @@
 
 Access these from the VS Code Command Palette (`Cmd+Shift+P` / `Ctrl+Shift+P`):
 
-- `README Reader: Open in Interactive Reader`
-- `README Reader: Read Aloud (Text-to-Speech)`
-- `README Reader: Quick Jump to Section`
-- `README Reader: Switch Workspace Markdown Document`
-- `README Reader: Export Clean Offline HTML`
-- `README Reader: Refresh View`
+- `Roxy: Open in Interactive Reader`
+- `Roxy: Read Aloud (Text-to-Speech)`
+- `Roxy: Quick Jump to Section`
+- `Roxy: Switch Workspace Markdown Document`
+- `Roxy: Export Clean Offline HTML`
+- `Roxy: Refresh View`
 
 ---
 

@@ -1,6 +1,7 @@
-# README Reader Roadmap
+# 🗺️ Roxy Roadmap
 
 ## v0.1.0 (Current Release)
+- [x] Cute anime mascot icon & brand identity
 - [x] Native VS Code Webview Reader View
 - [x] Automatic Table of Contents extraction and scroll-spy
 - [x] Text-to-Speech audio reader with sentence highlighting and speed controls

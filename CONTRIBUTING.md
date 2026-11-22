@@ -1,6 +1,6 @@
-# Contributing to README Reader
+# Contributing to Roxy — README Reader
 
-Thank you for contributing to **README Reader**! This project is an open-source Visual Studio Code extension built with TypeScript and esbuild.
+Thank you for contributing to **Roxy**! This project is an open-source Visual Studio Code extension built with TypeScript and esbuild.
 
 ## Development Setup
 
