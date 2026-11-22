@@ -23,6 +23,9 @@ export interface ParsedMarkdownResult {
   commands: ExtractedCommand[];
   links: ExtractedLink[];
   wordCount: number;
+  characterCount: number;
+  codeBlockCount: number;
+  headingCount: number;
   readingTimeMinutes: number;
 }
 
@@ -162,11 +165,14 @@ export function parseMarkdown(rawMarkdown: string): ParsedMarkdownResult {
 
   const html = md.render(processedMarkdown);
 
-  // Calculate words and read time
+  // Calculate words, characters, and read time
   const cleanText = rawMarkdown.replace(/[#*`_\[\]()!<>|]/g, ' ');
   const words = cleanText.trim().split(/\s+/).filter(Boolean);
   const wordCount = words.length;
+  const characterCount = rawMarkdown.length;
   const readingTimeMinutes = Math.max(1, Math.ceil(wordCount / 200));
+
+  const codeBlockCount = (rawMarkdown.match(/```/g) || []).length / 2;
 
   return {
     html,
@@ -174,6 +180,9 @@ export function parseMarkdown(rawMarkdown: string): ParsedMarkdownResult {
     commands,
     links: links.slice(0, 50),
     wordCount,
+    characterCount,
+    codeBlockCount: Math.floor(codeBlockCount),
+    headingCount: toc.length,
     readingTimeMinutes,
   };
 }

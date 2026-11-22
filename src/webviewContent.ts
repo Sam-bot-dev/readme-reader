@@ -551,7 +551,61 @@ export function getWebviewContent(
       margin: 1.2em 0;
     }
 
-    /* GITHUB ALERTS */
+    /* MODAL OVERLAY & STATS */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .stats-card {
+      background: var(--bg-color);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 24px;
+      width: 90%;
+      max-width: 480px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.4);
+    }
+    .stats-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .stat-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+    }
+    .stat-val {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--accent-color);
+    }
+    .stat-lbl {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
     .alert-tag {
       font-weight: bold;
       display: inline-block;
@@ -780,6 +834,7 @@ export function getWebviewContent(
       <button id="btn-font-inc" class="btn-icon" title="Increase Font Size">A+</button>
       <button id="btn-export-html" class="btn-icon" title="Export to Offline HTML">💾</button>
       <button id="btn-print" class="btn-icon" title="Print to PDF / Printer">🖨️</button>
+      <button id="btn-stats" class="btn-icon" title="Document Statistics">📊</button>
 
       <!-- THEME SELECTOR -->
       <select id="theme-selector" class="theme-select" title="Change Theme">
@@ -795,6 +850,41 @@ export function getWebviewContent(
   </header>
 
   <div class="reader-layout">
+    <!-- STATS MODAL -->
+    <div id="stats-overlay" class="modal-overlay" style="display:none;">
+      <div class="stats-card">
+        <div class="stats-header">
+          <h3>📊 Document Analytics</h3>
+          <button id="btn-close-stats" class="btn-icon">✕</button>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-val">${parsed.wordCount}</span>
+            <span class="stat-lbl">Words</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-val">${parsed.readingTimeMinutes} min</span>
+            <span class="stat-lbl">Read Time</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-val">${parsed.characterCount}</span>
+            <span class="stat-lbl">Characters</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-val">${parsed.headingCount}</span>
+            <span class="stat-lbl">Headings</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-val">${parsed.codeBlockCount}</span>
+            <span class="stat-lbl">Code Blocks</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-val">${parsed.commands.length}</span>
+            <span class="stat-lbl">Run Commands</span>
+          </div>
+        </div>
+      </div>
+    </div>
     <!-- LEFT SIDEBAR -->
     <aside class="reader-sidebar" id="sidebar">
       <div class="sidebar-tabs">
@@ -975,6 +1065,24 @@ export function getWebviewContent(
     if (btnPrint) {
       btnPrint.addEventListener('click', () => {
         window.print();
+      });
+    }
+
+    // Stats Modal
+    const btnStats = document.getElementById('btn-stats');
+    const statsOverlay = document.getElementById('stats-overlay');
+    const btnCloseStats = document.getElementById('btn-close-stats');
+    if (btnStats && statsOverlay && btnCloseStats) {
+      btnStats.addEventListener('click', () => {
+        statsOverlay.style.display = 'flex';
+      });
+      btnCloseStats.addEventListener('click', () => {
+        statsOverlay.style.display = 'none';
+      });
+      statsOverlay.addEventListener('click', (e) => {
+        if (e.target === statsOverlay) {
+          statsOverlay.style.display = 'none';
+        }
       });
     }
 
