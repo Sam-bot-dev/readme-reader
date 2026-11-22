@@ -7,6 +7,8 @@ export interface WebviewOptions {
   initialTheme: string;
   initialFontSize: number;
   initialSpeechRate: number;
+  initialFontFamily?: string;
+  initialLineHeight?: number;
   autoStartSpeech?: boolean;
 }
 
@@ -14,7 +16,9 @@ export function getWebviewContent(
   parsed: ParsedMarkdownResult,
   options: WebviewOptions
 ): string {
-  const { fileName, filePath, workspaceFiles, initialTheme, initialFontSize, initialSpeechRate, autoStartSpeech } = options;
+  const { fileName, filePath, workspaceFiles, initialTheme, initialFontSize, initialSpeechRate, initialFontFamily, initialLineHeight, autoStartSpeech } = options;
+  const fontFamilyCss = initialFontFamily === 'serif' ? 'Georgia, Cambria, "Times New Roman", serif' : initialFontFamily === 'monospace' ? 'var(--font-code)' : '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+  const lineHeightVal = initialLineHeight || 1.65;
 
   const tocHtml = parsed.toc
     .map(
@@ -796,7 +800,7 @@ export function getWebviewContent(
     }
   </style>
 </head>
-<body class="theme-${initialTheme}" style="font-size: ${initialFontSize}px;">
+<body class="theme-${initialTheme}" style="font-size: ${initialFontSize}px; font-family: ${fontFamilyCss}; line-height: ${lineHeightVal};">
 
   <div id="progress-container">
     <div id="progress-bar"></div>

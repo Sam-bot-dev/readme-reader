@@ -92,6 +92,8 @@ export class ReadmeReaderPanel {
       const initialTheme = config.get<string>('theme', 'auto');
       const initialFontSize = config.get<number>('fontSize', 16);
       const initialSpeechRate = config.get<number>('speechRate', 1.0);
+      const initialFontFamily = config.get<string>('fontFamily', 'system-ui');
+      const initialLineHeight = config.get<number>('lineHeight', 1.65);
 
       this._panel.webview.html = getWebviewContent(parsed, {
         fileName,
@@ -100,6 +102,8 @@ export class ReadmeReaderPanel {
         initialTheme,
         initialFontSize,
         initialSpeechRate,
+        initialFontFamily,
+        initialLineHeight,
         autoStartSpeech,
       });
 
@@ -128,6 +132,8 @@ export class ReadmeReaderPanel {
           const initialTheme = config.get<string>('theme', 'auto');
           const initialFontSize = config.get<number>('fontSize', 16);
           const initialSpeechRate = config.get<number>('speechRate', 1.0);
+          const initialFontFamily = config.get<string>('fontFamily', 'system-ui');
+          const initialLineHeight = config.get<number>('lineHeight', 1.65);
 
           this._panel.webview.html = getWebviewContent(parsed, {
             fileName,
@@ -136,6 +142,8 @@ export class ReadmeReaderPanel {
             initialTheme,
             initialFontSize,
             initialSpeechRate,
+            initialFontFamily,
+            initialLineHeight,
             autoStartSpeech: false,
           });
         });

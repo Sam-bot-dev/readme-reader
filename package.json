@@ -130,6 +130,24 @@
           "maximum": 28,
           "description": "Base font size for reading text in points/pixels."
         },
+        "readmeReader.fontFamily": {
+          "type": "string",
+          "default": "system-ui",
+          "enum": [
+            "system-ui",
+            "sans-serif",
+            "serif",
+            "monospace"
+          ],
+          "description": "Font family used in the reader body."
+        },
+        "readmeReader.lineHeight": {
+          "type": "number",
+          "default": 1.65,
+          "minimum": 1.2,
+          "maximum": 2.4,
+          "description": "Line height ratio for text readability."
+        },
         "readmeReader.speechRate": {
           "type": "number",
           "default": 1.0,
