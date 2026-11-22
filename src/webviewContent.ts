@@ -835,6 +835,7 @@ export function getWebviewContent(
       <button id="btn-export-html" class="btn-icon" title="Export to Offline HTML">💾</button>
       <button id="btn-print" class="btn-icon" title="Print to PDF / Printer">🖨️</button>
       <button id="btn-stats" class="btn-icon" title="Document Statistics">📊</button>
+      <button id="btn-shortcuts" class="btn-icon" title="Keyboard Shortcuts (?)">⌨️</button>
 
       <!-- THEME SELECTOR -->
       <select id="theme-selector" class="theme-select" title="Change Theme">
@@ -881,6 +882,39 @@ export function getWebviewContent(
           <div class="stat-box">
             <span class="stat-val">${parsed.commands.length}</span>
             <span class="stat-lbl">Run Commands</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SHORTCUTS MODAL -->
+    <div id="shortcuts-overlay" class="modal-overlay" style="display:none;">
+      <div class="stats-card">
+        <div class="stats-header">
+          <h3>⌨️ Keyboard Shortcuts</h3>
+          <button id="btn-close-shortcuts" class="btn-icon">✕</button>
+        </div>
+        <div style="font-size: 13px; line-height: 1.8;">
+          <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--border-color); padding:4px 0;">
+            <span>Next Heading</span> <kbd style="background:var(--card-bg); padding:2px 6px; border-radius:4px; border:1px solid var(--border-color);">J</kbd>
+          </div>
+          <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--border-color); padding:4px 0;">
+            <span>Previous Heading</span> <kbd style="background:var(--card-bg); padding:2px 6px; border-radius:4px; border:1px solid var(--border-color);">K</kbd>
+          </div>
+          <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--border-color); padding:4px 0;">
+            <span>Toggle Audio Listen</span> <kbd style="background:var(--card-bg); padding:2px 6px; border-radius:4px; border:1px solid var(--border-color);">Space</kbd>
+          </div>
+          <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--border-color); padding:4px 0;">
+            <span>Focus Search</span> <kbd style="background:var(--card-bg); padding:2px 6px; border-radius:4px; border:1px solid var(--border-color);">/</kbd>
+          </div>
+          <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--border-color); padding:4px 0;">
+            <span>Toggle Sidebar</span> <kbd style="background:var(--card-bg); padding:2px 6px; border-radius:4px; border:1px solid var(--border-color);">T</kbd>
+          </div>
+          <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--border-color); padding:4px 0;">
+            <span>Shortcuts Cheat Sheet</span> <kbd style="background:var(--card-bg); padding:2px 6px; border-radius:4px; border:1px solid var(--border-color);">?</kbd>
+          </div>
+          <div style="display:flex; justify-content:space-between; padding:4px 0;">
+            <span>Close Modals / Clear Search</span> <kbd style="background:var(--card-bg); padding:2px 6px; border-radius:4px; border:1px solid var(--border-color);">Esc</kbd>
           </div>
         </div>
       </div>
@@ -1085,6 +1119,73 @@ export function getWebviewContent(
         }
       });
     }
+
+    // Shortcuts Modal & Keyboard Navigation
+    const btnShortcuts = document.getElementById('btn-shortcuts');
+    const shortcutsOverlay = document.getElementById('shortcuts-overlay');
+    const btnCloseShortcuts = document.getElementById('btn-close-shortcuts');
+
+    if (btnShortcuts && shortcutsOverlay && btnCloseShortcuts) {
+      btnShortcuts.addEventListener('click', () => {
+        shortcutsOverlay.style.display = 'flex';
+      });
+      btnCloseShortcuts.addEventListener('click', () => {
+        shortcutsOverlay.style.display = 'none';
+      });
+      shortcutsOverlay.addEventListener('click', (e) => {
+        if (e.target === shortcutsOverlay) {
+          shortcutsOverlay.style.display = 'none';
+        }
+      });
+    }
+
+    // Global Keydown Handler
+    window.addEventListener('keydown', (e) => {
+      // Don't intercept when user is typing in search input
+      if (document.activeElement === searchInput) {
+        if (e.key === 'Escape') {
+          searchInput.value = '';
+          clearSearchHighlights();
+          searchCount.textContent = '';
+          searchInput.blur();
+        }
+        return;
+      }
+
+      const headings = Array.from(document.querySelectorAll('.reader-heading'));
+
+      if (e.key === 'j' || e.key === 'J') {
+        // Jump to next heading
+        const currentScroll = window.scrollY + 140;
+        const next = headings.find((h) => h.getBoundingClientRect().top + window.scrollY > currentScroll);
+        if (next) {
+          next.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      } else if (e.key === 'k' || e.key === 'K') {
+        // Jump to previous heading
+        const currentScroll = window.scrollY + 80;
+        const prev = [...headings].reverse().find((h) => h.getBoundingClientRect().top + window.scrollY < currentScroll - 20);
+        if (prev) {
+          prev.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      } else if (e.key === 't' || e.key === 'T') {
+        sidebar.style.display = sidebar.style.display === 'none' ? 'block' : 'none';
+      } else if (e.key === '/') {
+        e.preventDefault();
+        searchInput.focus();
+        searchInput.select();
+      } else if (e.key === ' ') {
+        e.preventDefault();
+        btnAudioToggle.click();
+      } else if (e.key === '?') {
+        if (shortcutsOverlay) {
+          shortcutsOverlay.style.display = shortcutsOverlay.style.display === 'flex' ? 'none' : 'flex';
+        }
+      } else if (e.key === 'Escape') {
+        if (shortcutsOverlay) shortcutsOverlay.style.display = 'none';
+        if (statsOverlay) statsOverlay.style.display = 'none';
+      }
+    });
 
     // 5. THEMES & FONT SIZE
     themeSelector.addEventListener('change', (e) => {
