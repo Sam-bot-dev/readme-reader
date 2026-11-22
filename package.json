@@ -1,7 +1,7 @@
 {
-  "name": "readme-reader",
-  "displayName": "README Reader — Interactive Docs & Audio Reader",
-  "description": "Distraction-free, interactive README and Markdown reader for VS Code with typography themes, text-to-speech narration, one-click terminal code runner, and auto-extracted outline.",
+  "name": "roxy-readme-reader",
+  "displayName": "Roxy — README Reader",
+  "description": "Your cute, interactive documentation and README companion for VS Code with typography themes, text-to-speech narration, one-click terminal code runner, and auto outline.",
   "version": "0.1.0",
   "publisher": "Sam-bot-dev",
   "license": "MIT",
@@ -49,38 +49,38 @@
     "commands": [
       {
         "command": "readme-reader.open",
-        "title": "README Reader: Open in Interactive Reader",
-        "category": "README Reader",
+        "title": "Roxy: Open in Interactive Reader",
+        "category": "Roxy",
         "icon": "$(book)"
       },
       {
         "command": "readme-reader.readAloud",
-        "title": "README Reader: Read Aloud (Text-to-Speech)",
-        "category": "README Reader",
+        "title": "Roxy: Read Aloud (Text-to-Speech)",
+        "category": "Roxy",
         "icon": "$(unmute)"
       },
       {
         "command": "readme-reader.switchDoc",
-        "title": "README Reader: Switch Workspace Markdown Document",
-        "category": "README Reader",
+        "title": "Roxy: Switch Workspace Markdown Document",
+        "category": "Roxy",
         "icon": "$(files)"
       },
       {
         "command": "readme-reader.refresh",
-        "title": "README Reader: Refresh View",
-        "category": "README Reader",
+        "title": "Roxy: Refresh View",
+        "category": "Roxy",
         "icon": "$(refresh)"
       },
       {
         "command": "readme-reader.exportHtml",
-        "title": "README Reader: Export Clean Offline HTML",
-        "category": "README Reader",
+        "title": "Roxy: Export Clean Offline HTML",
+        "category": "Roxy",
         "icon": "$(cloud-download)"
       },
       {
         "command": "readme-reader.jumpToSection",
-        "title": "README Reader: Quick Jump to Section",
-        "category": "README Reader",
+        "title": "Roxy: Quick Jump to Section",
+        "category": "Roxy",
         "icon": "$(list-unordered)"
       }
     ],
@@ -109,7 +109,7 @@
       }
     ],
     "configuration": {
-      "title": "README Reader",
+      "title": "Roxy",
       "properties": {
         "readmeReader.theme": {
           "type": "string",
