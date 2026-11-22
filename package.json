@@ -39,7 +39,8 @@
     "watch": "tsc -watch -p ./",
     "bundle": "node esbuild.js",
     "bundle:prod": "node esbuild.js --production",
-    "package": "vsce package --no-dependencies"
+    "package": "vsce package --no-dependencies",
+    "test": "npx esbuild src/test/markdownParser.test.ts --bundle --platform=node --outfile=out/test.js && node out/test.js"
   },
   "activationEvents": [
     "onLanguage:markdown"
