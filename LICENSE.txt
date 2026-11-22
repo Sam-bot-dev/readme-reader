@@ -1,0 +1,6 @@
+MIT License
+
+Copyright (c) 2026 Sammy (https://github.com/Sam-bot-dev)
+
+This project is licensed under the terms of the MIT license.
+For full details, refer to the open source MIT license standard.
