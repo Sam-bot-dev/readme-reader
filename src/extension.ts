@@ -188,8 +188,8 @@ function setupStatusBarItem(context: vscode.ExtensionContext) {
       100
     );
     statusBarItem.command = 'readme-reader.open';
-    statusBarItem.text = '$(book) README';
-    statusBarItem.tooltip = 'Click to open README in Interactive Reader View';
+    statusBarItem.text = '$(book) Roxy';
+    statusBarItem.tooltip = 'Click to open in Roxy — README Reader';
     statusBarItem.show();
     context.subscriptions.push(statusBarItem);
   }

@@ -34,7 +34,7 @@ export class ReadmeReaderPanel {
     const fileName = path.basename(documentUri.fsPath);
     const panel = vscode.window.createWebviewPanel(
       ReadmeReaderPanel.viewType,
-      `📖 Reader: ${fileName}`,
+      `📖 Roxy: ${fileName}`,
       column,
       {
         enableScripts: true,
@@ -78,7 +78,7 @@ export class ReadmeReaderPanel {
   public async loadDocument(uri: vscode.Uri, autoStartSpeech: boolean = false) {
     this._currentDocUri = uri;
     const fileName = path.basename(uri.fsPath);
-    this._panel.title = `📖 Reader: ${fileName}`;
+    this._panel.title = `📖 Roxy: ${fileName}`;
 
     try {
       const document = await vscode.workspace.openTextDocument(uri);
@@ -159,7 +159,7 @@ export class ReadmeReaderPanel {
         if (!code) return;
 
         if (!this._terminal || this._terminal.exitStatus !== undefined) {
-          this._terminal = vscode.window.createTerminal('README Runner');
+          this._terminal = vscode.window.createTerminal('Roxy Runner');
         }
         this._terminal.show();
         this._terminal.sendText(code);

@@ -74,7 +74,7 @@ export function getWebviewContent(
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>README Reader — ${escapeHtml(fileName)}</title>
+  <title>Roxy — ${escapeHtml(fileName)}</title>
   <style>
     :root {
       --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -804,9 +804,9 @@ export function getWebviewContent(
 
   <header class="reader-navbar">
     <div class="nav-left">
-      <span class="doc-icon">📖</span>
+      <span class="doc-icon">✨</span>
       <div class="doc-meta">
-        <span class="doc-title">${escapeHtml(fileName)}</span>
+        <span class="doc-title">Roxy · ${escapeHtml(fileName)}</span>
         <span class="doc-stats">⏱️ ${parsed.readingTimeMinutes} min read · ${parsed.wordCount} words · ${parsed.toc.length} sections</span>
       </div>
       ${
@@ -820,8 +820,8 @@ export function getWebviewContent(
 
     <!-- AUDIO READER TOOLBAR -->
     <div class="audio-toolbar">
-      <button id="btn-audio-toggle" class="btn-audio" title="Play / Pause Audio Narration">
-        <span id="audio-icon">▶</span> <span id="audio-label">Listen</span>
+      <button id="btn-audio-toggle" class="btn-audio" title="Play / Pause Audio Narration with Roxy">
+        <span id="audio-icon">▶</span> <span id="audio-label">Listen with Roxy</span>
       </button>
       <button id="btn-audio-stop" class="btn-audio" title="Stop Audio" style="display:none;">
         <span>⏹</span>
