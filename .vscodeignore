@@ -2,10 +2,17 @@
 .vscode-test/**
 .github/**
 src/**
+out/**
 tsconfig.json
 esbuild.js
 .gitignore
 .DS_Store
 **/*.map
+*.vsix
+CONTRIBUTING.md
+PUBLISHING.md
+ROADMAP.md
+assets/banner.*
+assets/icon-128.png
 node_modules/**
 !node_modules/markdown-it/**

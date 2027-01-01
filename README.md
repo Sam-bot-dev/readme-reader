@@ -81,7 +81,7 @@ To test in Extension Development mode:
 
 2. **Install the `.vsix` into your local VS Code**:
    ```bash
-   code --install-extension readme-reader-0.1.0.vsix
+   code --install-extension roxy-readme-reader-0.1.0.vsix
    ```
 
 3. **Publishing to Marketplace**:
